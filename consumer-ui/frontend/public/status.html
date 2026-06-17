@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smaller Bites - Status</title>
+  <style>
+    * { margin:0;padding:0;box-sizing:border-box }
+    body { font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh }
+    h1 { font-size:2.5rem;margin-bottom:1rem;color:#6366f1 }
+    .card { background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.5rem 2rem;margin:.5rem;width:min(90%,400px) }
+    .card h2 { font-size:1.1rem;color:#94a3b8;margin-bottom:.5rem }
+    .status { display:flex;align-items:center;gap:.5rem;font-weight:bold }
+    .dot { width:10px;height:10px;border-radius:50%;background:#10b981 }
+    .dot.off { background:#ef4444 }
+    pre { background:#020617;padding:.75rem;border-radius:6px;margin-top:.5rem;font-size:.75rem;overflow:auto }
+    a { color:#6366f1;text-decoration:none }
+    a:hover { text-decoration:underline }
+    .btn { display:inline-block;background:#6366f1;color:#fff;padding:.6rem 1.2rem;border-radius:6px;text-decoration:none;margin-top:1rem }
+    .btn:hover { background:#4f46e5 }
+  </style>
+</head>
+<body>
+  <h1>Smaller Bites</h1>
+  <div class="card">
+    <h2>Frontend Server</h2>
+    <div class="status"><span class="dot"></span> Running on port 5173</div>
+  </div>
+  <div class="card">
+    <h2>Backend API</h2>
+    <div class="status" id="api-status"><span class="dot off" id="api-dot"></span> Checking...</div>
+    <pre id="api-response">Fetching...</pre>
+  </div>
+  <div class="card">
+    <h2>Quick Links</h2>
+    <a class="btn" href="/src/App.tsx" target="_blank">View App Source</a>
+    <a class="btn" href="/src/store.ts" target="_blank">View Store Source</a>
+  </div>
+  <script>
+    async function checkApi() {
+      try {
+        const r = await fetch('/api/hardware/presets');
+        const data = await r.json();
+        document.getElementById('api-dot').classList.remove('off');
+        document.getElementById('api-status').innerHTML = '<span class=\"dot\"></span> Connected';
+        document.getElementById('api-response').textContent = JSON.stringify(data, null, 2);
+      } catch(e) {
+        document.getElementById('api-status').innerHTML = '<span class=\"dot off\"></span> Disconnected';
+        document.getElementById('api-response').textContent = 'Error: ' + e.message;
+      }
+    }
+    checkApi();
+  </script>
+</body>
+</html>

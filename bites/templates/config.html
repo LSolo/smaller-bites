@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smaller Bites - Configuration Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #58a6ff;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        .subtitle {
+            color: #8b949e;
+            margin-bottom: 2rem;
+        }
+        
+        .section {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            color: #7ee787;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        h3 {
+            color: #d29922;
+            font-size: 1rem;
+            margin: 1rem 0 0.5rem 0;
+        }
+        
+        code {
+            background: #21262d;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.9em;
+            color: #ff7b72;
+        }
+        
+        pre {
+            background: #21262d;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 0.75rem 0;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+            color: #e6edf3;
+        }
+        
+        .param {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #21262d;
+        }
+        
+        .param:last-child {
+            border-bottom: none;
+        }
+        
+        .param-name {
+            color: #79c0ff;
+            font-family: monospace;
+        }
+        
+        .param-type {
+            color: #8b949e;
+            font-size: 0.85em;
+        }
+        
+        .param-default {
+            color: #a5d6ff;
+            font-size: 0.85em;
+        }
+        
+        .note {
+            background: #1f242c;
+            border-left: 3px solid #58a6ff;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .warning {
+            border-left-color: #d29922;
+        }
+        
+        .quick-start {
+            background: #238636;
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+        }
+        
+        .quick-start h2 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        
+        ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        li {
+            margin: 0.25rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍕 Smaller Bites Configuration</h1>
+        <p class="subtitle">Configure your LLM optimization settings</p>
+        
+        <div class="quick-start">
+            <h2>⚡ Quick Start</h2>
+            <pre><code>from bites import Optimizer
+
+optimizer = Optimizer(
+    model_name="meta-llama/Llama-3-8B",
+    max_vram_gb=4,        # Your GPU memory limit
+    max_ram_gb=8,         # Your system RAM limit
+    quantization="auto",  # auto, q4_k_m, q8_0, none
+)</code></pre>
+        </div>
+        
+        <div class="section">
+            <h2>🔧 Hardware Limits</h2>
+            <div class="param">
+                <span><code class="param-name">max_vram_gb</code></span>
+                <span><span class="param-type">float | None</span> <span class="param-default">default: None</span></span>
+            </div>
+            <p>Maximum GPU VRAM to use in gigabytes. Set to limit GPU memory usage.</p>
+            
+            <div class="param">
+                <span><code class="param-name">max_ram_gb</code></span>
+                <span><span class="param-type">float | None</span> <span class="param-default">default: None</span></span>
+            </div>
+            <p>Maximum system RAM to use in gigabytes. Excess goes to disk.</p>
+            
+            <div class="param">
+                <span><code class="param-name">device</code></span>
+                <span><span class="param-type">str</span> <span class="param-default">default: "auto"</span></span>
+            </div>
+            <p>Device to run on: <code>"auto"</code>, <code>"cuda"</code>, <code>"cpu"</code>, or <code>"mps"</code> (Apple Silicon).</p>
+        </div>
+        
+        <div class="section">
+            <h2>📊 Quantization</h2>
+            <div class="param">
+                <span><code class="param-name">quantization.type</code></span>
+                <span><span class="param-type">str</span> <span class="param-default">default: "auto"</span></span>
+            </div>
+            <p>Quantization method:</p>
+            <ul>
+                <li><code>"none"</code> - No quantization (full precision)</li>
+                <li><code>"q4_k_m"</code> - 4-bit with medium quality</li>
+                <li><code>"q5_k_m"</code> - 5-bit with medium quality</li>
+                <li><code>"q8_0"</code> - 8-bit quantization</li>
+                <li><code>"dynamic"</code> - Auto-select per layer</li>
+            </ul>
+            
+            <div class="note">
+                <strong>Tip:</strong> Use <code>"q4_k_m"</code> for 4x smaller models with minimal quality loss.
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>💾 Layer Offloading</h2>
+            <div class="param">
+                <span><code class="param-name">offload.gpu_layers</code></span>
+                <span><span class="param-type">int</span> <span class="param-default">default: 0</span></span>
+            </div>
+            <p>Number of layers to keep in GPU VRAM. <code>0</code> = auto-detect.</p>
+            
+            <div class="param">
+                <span><code class="param-name">offload.pin_first_layers</code></span>
+                <span><span class="param-type">int</span> <span class="param-default">default: 5</span></span>
+            </div>
+            <p>Always keep first N layers in VRAM (important for attention).</p>
+            
+            <div class="param">
+                <span><code class="param-name">offload.prefetch_next_layers</code></span>
+                <span><span class="param-type">int</span> <span class="param-default">default: 2</span></span>
+            </div>
+            <p>Preload this many upcoming layers for smoother inference.</p>
+        </div>
+        
+        <div class="section">
+            <h2>🧠 KV Cache</h2>
+            <div class="param">
+                <span><code class="param-name">kv_cache.enabled</code></span>
+                <span><span class="param-type">bool</span> <span class="param-default">default: True</span></span>
+            </div>
+            <p>Enable KV cache compression to reduce memory usage.</p>
+            
+            <div class="param">
+                <span><code class="param-name">kv_cache.compression_ratio</code></span>
+                <span><span class="param-type">float</span> <span class="param-default">default: 0.1</span></span>
+            </div>
+            <p>Target compression ratio (0.1 = 10% of original size).</p>
+        </div>
+        
+        <div class="section">
+            <h2>⚡ Speculative Decoding</h2>
+            <div class="param">
+                <span><code class="param-name">speculative.enabled</code></span>
+                <span><span class="param-type">bool</span> <span class="param-default">default: True</span></span>
+            </div>
+            <p>Use a small draft model to predict tokens ahead for faster generation.</p>
+            
+            <div class="param">
+                <span><code class="param-name">speculative.num_draft_tokens</code></span>
+                <span><span class="param-type">int</span> <span class="param-default">default: 5</span></span>
+            </div>
+            <p>Number of tokens the draft model generates ahead.</p>
+        </div>
+        
+        <div class="section">
+            <h2>📋 Full Example</h2>
+            <pre><code>from bites import Optimizer
+from bites.config import (
+    OptimizerConfig,
+    OffloadConfig,
+    QuantizationConfig,
+    KVCacheConfig
+)
+
+config = OptimizerConfig(
+    max_vram_gb=6,
+    max_ram_gb=16,
+    device="cuda",
+    quantization=QuantizationConfig(
+        type="q4_k_m",
+        dynamic_precision=True
+    ),
+    offload=OffloadConfig(
+        gpu_layers=20,
+        pin_first_layers=5,
+        prefetch_next_layers=3
+    ),
+    kv_cache=KVCacheConfig(
+        enabled=True,
+        compression_ratio=0.1
+    )
+)
+
+optimizer = Optimizer(
+    model_name="meta-llama/Llama-3-70B",
+    config=config
+)
+
+output = optimizer.generate("Hello, world!")</code></pre>
+        </div>
+        
+        <div class="note warning">
+            <strong>Note:</strong> Configuration can also be passed via environment variables 
+            or a <code>config.yaml</code> file in your working directory.
+        </div>
+    </div>
+</body>
+</html>
